@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Information System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Student Information System</h1>
+    <div class="toolbar">
+      <a href="create.html">Add New</a>
+      <button type="button" id="btn-reset">Reset Sample Data</button>
+    </div>
+
+    <div id="content"></div>
+
+    <script src="app.js"></script>
+    <script>
+      function renderTable() {
+        const content = document.getElementById("content");
+        const records = getStudents()
+          .slice()
+          .sort((a, b) => b.id - a.id);
+        content.innerHTML = "";
+
+        if (records.length === 0) {
+          const p = document.createElement("p");
+          p.textContent = "No records found.";
+          content.appendChild(p);
+          return;
+        }
+
+        const table = document.createElement("table");
+        table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Number</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Year Level</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            `;
+
+        const tbody = table.querySelector("tbody");
+
+        records.forEach((row) => {
+          const tr = document.createElement("tr");
+
+          const cells = [
+            String(row.id),
+            row.student_number,
+            row.full_name,
+            row.email,
+            row.course,
+            String(row.year_level),
+          ];
+
+          cells.forEach((text) => {
+            const td = document.createElement("td");
+            td.textContent = text;
+            tr.appendChild(td);
+          });
+
+          const tdActions = document.createElement("td");
+          const encodedId = encodeURIComponent(String(row.id));
+
+          const viewLink = document.createElement("a");
+          viewLink.href = `view.html?id=${encodedId}`;
+          viewLink.textContent = "View";
+
+          const editLink = document.createElement("a");
+          editLink.href = `edit.html?id=${encodedId}`;
+          editLink.textContent = "Edit";
+
+          const deleteLink = document.createElement("a");
+          deleteLink.href = `delete.html?id=${encodedId}`;
+          deleteLink.textContent = "Delete";
+
+          tdActions.append(viewLink, " | ", editLink, " | ", deleteLink);
+          tr.appendChild(tdActions);
+          tbody.appendChild(tr);
+        });
+
+        content.appendChild(table);
+      }
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        resetStudents();
+        renderTable();
+      });
+
+      renderTable();
+    </script>
+  </body>
+</html>

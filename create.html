@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Student - Student Information System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Add Student</h1>
+    <p><a href="index.html">Back</a></p>
+
+    <ul id="error-list" class="errors" hidden></ul>
+
+    <form id="create-form" novalidate>
+      <p>
+        <label for="student_number">Student Number:</label><br />
+        <input
+          type="text"
+          id="student_number"
+          name="student_number"
+          maxlength="30"
+          required
+        />
+      </p>
+      <p>
+        <label for="full_name">Full Name:</label><br />
+        <input
+          type="text"
+          id="full_name"
+          name="full_name"
+          maxlength="100"
+          required
+        />
+      </p>
+      <p>
+        <label for="email">Email:</label><br />
+        <input type="email" id="email" name="email" maxlength="100" required />
+      </p>
+      <p>
+        <label for="course">Course:</label><br />
+        <input type="text" id="course" name="course" maxlength="100" required />
+      </p>
+      <p>
+        <label for="year_level">Year Level:</label><br />
+        <select id="year_level" name="year_level" required>
+          <option value="1" selected>1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </p>
+      <p>
+        <button type="submit">Save</button>
+      </p>
+    </form>
+
+    <script src="app.js"></script>
+    <script>
+      const form = document.getElementById("create-form");
+      const errorList = document.getElementById("error-list");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const values = {
+          student_number: document
+            .getElementById("student_number")
+            .value.trim(),
+          full_name: document.getElementById("full_name").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          course: document.getElementById("course").value.trim(),
+          year_level: document.getElementById("year_level").value.trim(),
+        };
+
+        const errors = validateStudent(values);
+        if (errors.length > 0) {
+          renderErrors(errorList, errors);
+          return;
+        }
+
+        const records = getStudents();
+        records.push({
+          id: getNextId(),
+          student_number: values.student_number,
+          full_name: values.full_name,
+          email: values.email,
+          course: values.course,
+          year_level: parseInt(values.year_level, 10),
+        });
+
+        saveStudents(records);
+        window.location.href = "index.html";
+      });
+    </script>
+  </body>
+</html>

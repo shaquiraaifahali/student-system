@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>View Student - Student Information System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Student Details</h1>
+    <p><a href="index.html">Back</a></p>
+
+    <div id="content"></div>
+
+    <script src="app.js"></script>
+    <script>
+      const content = document.getElementById("content");
+      const id = getQueryId();
+      const record = id ? getStudentById(id) : null;
+
+      if (!record) {
+        const p = document.createElement("p");
+        p.textContent = "Record not found.";
+        content.appendChild(p);
+      } else {
+        const table = document.createElement("table");
+        table.className = "detail-table";
+        const rows = [
+          ["ID", String(record.id)],
+          ["Student Number", record.student_number],
+          ["Full Name", record.full_name],
+          ["Email", record.email],
+          ["Course", record.course],
+          ["Year Level", String(record.year_level)],
+        ];
+
+        rows.forEach(([label, value]) => {
+          const tr = document.createElement("tr");
+          const th = document.createElement("th");
+          th.textContent = label;
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.append(th, td);
+          table.appendChild(tr);
+        });
+
+        content.appendChild(table);
+      }
+    </script>
+  </body>
+</html>

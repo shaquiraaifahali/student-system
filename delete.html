@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Student - Student Information System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Delete Student</h1>
+    <p><a href="index.html">Cancel</a></p>
+
+    <div id="content"></div>
+
+    <script src="app.js"></script>
+    <script>
+      const content = document.getElementById("content");
+      const id = getQueryId();
+      const record = id ? getStudentById(id) : null;
+
+      if (!record) {
+        const p = document.createElement("p");
+        p.textContent = "Record not found.";
+        content.appendChild(p);
+      } else {
+        const intro = document.createElement("p");
+        intro.textContent = "Confirm deletion of the following student record:";
+
+        const info = document.createElement("p");
+        const numLabel = document.createElement("strong");
+        numLabel.textContent = "Student Number: ";
+        const nameLabel = document.createElement("strong");
+        nameLabel.textContent = "Full Name: ";
+
+        info.append(
+          numLabel,
+          document.createTextNode(record.student_number),
+          document.createElement("br"),
+          nameLabel,
+          document.createTextNode(record.full_name),
+        );
+
+        const form = document.createElement("form");
+        const btn = document.createElement("button");
+        btn.type = "submit";
+        btn.className = "btn-danger";
+        btn.textContent = "Confirm Delete";
+
+        const cancel = document.createElement("a");
+        cancel.href = "index.html";
+        cancel.textContent = "Cancel";
+
+        form.append(btn, cancel);
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const updated = getStudents().filter((r) => r.id !== record.id);
+          saveStudents(updated);
+          window.location.href = "index.html";
+        });
+
+        content.append(intro, info, form);
+      }
+    </script>
+  </body>
+</html>
